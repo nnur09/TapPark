@@ -1,3 +1,7 @@
-from django.test import TestCase
+from django.apps import apps
+from django.test import SimpleTestCase
 
-# Create your tests here.
+
+class PlannerConfigTests(SimpleTestCase):
+    def test_planner_is_installed(self):
+        self.assertTrue(apps.is_installed("planner"))
