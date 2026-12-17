@@ -1,0 +1,19 @@
+{% extends 'parking/base.html' %}
+{% load static %}
+{% block content %}
+<section class="hero">
+  <div>
+    <span class="pill">Свободно сейчас · {{ free }} из {{ total }}</span>
+    <h1>Парковка<br>без поисков</h1>
+    <p>Выберите место на схеме и забронируйте его до выезда из дома.</p>
+    <a class="btn" href="{% url 'plan' %}">Выбрать место <span>→</span></a>
+  </div>
+  <img src="{% static 'parking/lot.svg' %}" alt="Схема парковки с отмеченным свободным местом">
+</section>
+<h2>Как это работает</h2>
+<section class="steps">
+  <article><b>01</b><h3>Укажите время</h3><p>Выберите дату, время приезда и выезда.</p></article>
+  <article><b>02</b><h3>Выберите место</h3><p>На схеме свободные места отмечены зелёным.</p></article>
+  <article><b>03</b><h3>Подтвердите бронь</h3><p>Номер места и время появятся в разделе «Мои брони».</p></article>
+</section>
+{% endblock %}
