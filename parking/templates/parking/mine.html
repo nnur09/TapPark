@@ -1,0 +1,18 @@
+{% extends 'parking/base.html' %}
+{% block title %}Мои брони{% endblock %}
+{% block content %}
+<h1>Мои брони</h1>
+<p>Аккаунт · {{ user.username }}</p>
+{% for booking in bookings %}
+<article class="panel row">
+  <strong>{{ booking.parking_spot.number }}</strong>
+  <div>{% if booking.end_time <= now %}Завершена{% elif booking.start_time <= now %}Действует{% else %}Предстоит{% endif %}
+    <p>{{ booking.start_time|date:"d.m.Y H:i" }} — {{ booking.end_time|date:"d.m.Y H:i" }}</p>
+  </div>
+  {% if booking.end_time > now %}
+    <form method="post" action="{% url 'cancel' booking.pk %}">{% csrf_token %}<button class="danger">Отменить бронь</button></form>
+  {% endif %}
+</article>
+{% empty %}<p class="panel">Пока нет бронирований.</p>{% endfor %}
+<a class="btn" href="{% url 'plan' %}">Выбрать место →</a>
+{% endblock %}

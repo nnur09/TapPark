@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440">
+<defs>
+ <linearGradient id="asphalt" x2="1" y2="1"><stop stop-color="#264f78"/><stop offset="1" stop-color="#102d4c"/></linearGradient>
+ <g id="car">
+  <rect x="4" y="6" width="78" height="138" rx="23" fill="#081d30" opacity=".4"/>
+  <rect y="52" x="-5" width="88" height="9" rx="4" fill="currentColor"/>
+  <rect width="78" height="138" rx="22" fill="currentColor"/>
+  <path d="M7 39Q39 27 71 39V111Q39 124 7 111Z" fill="#153554"/>
+  <rect x="13" y="56" width="52" height="47" rx="10" fill="currentColor"/>
+  <path d="M7 40L16 60M71 40L62 60M7 109L16 98M71 109L62 98M7 80H71" stroke="currentColor" stroke-width="4"/>
+  <path d="M10 15L23 10M55 10L68 15" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M9 125L22 130M56 130L69 125" stroke="#f5796b" stroke-width="5" stroke-linecap="round"/>
+ </g>
+</defs>
+<g transform="translate(280 224) rotate(-11) translate(-235 -165)">
+<rect width="470" height="330" y="12" rx="32" fill="#96b9c7"/>
+<rect width="470" height="330" rx="32" fill="url(#asphalt)"/>
+<path d="M19 24H451M19 217H451M159 24V199M311 24V199" stroke="#afc8db" stroke-width="4" fill="none"/>
+<rect x="168" y="33" width="134" height="173" rx="14" fill="#55E0C1" fill-opacity=".16" stroke="#55E0C1" stroke-width="3" stroke-dasharray="9 6"/>
+<use href="#car" x="49" y="51" color="#edf6fb"/><use href="#car" x="342" y="51" color="#78a6db"/>
+<path d="M16 275H185M285 275H454" stroke="#afc8db" stroke-width="4" stroke-dasharray="21 15"/>
+<path d="M207 275H261M243 257L261 275L243 293" fill="none" stroke="white" stroke-width="6"/>
+</g>
+<path d="M270 201C256 180 213 147 213 110a57 57 0 1 1 114 0C327 147 284 180 270 201" fill="#55E0C1" stroke="#fff" stroke-width="6"/>
+<path d="M258 135V86H275a15 15 0 0 1 0 30H258" stroke="#163A5F" stroke-width="12" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

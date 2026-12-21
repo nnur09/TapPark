@@ -1,0 +1,34 @@
+{% extends 'parking/base.html' %}
+{% block title %}Схема парковки{% endblock %}
+{% block content %}
+<h1>Схема парковки</h1>
+<p>Выберите интервал по времени Бишкека и нажмите «Показать».</p>
+<form class="panel period" method="get">
+  {% include 'parking/period.html' %}
+  <button>Показать</button>
+</form>
+{% if counts %}
+  <h2 class="interval">{{ start|date:"d.m, H:i" }} — {{ end|date:"d.m, H:i" }}</h2>
+  <div class="legend">
+    <span class="free">Свободно · {{ counts.free }}</span>
+    <span class="busy">Занято · {{ counts.busy }}</span>
+    <span class="reserved">Забронировано · {{ counts.reserved }}</span>
+  </div>
+  <section class="lot">
+    <div class="bays">
+    {% for spot in spots %}
+      {% if spot.status == 'free' %}
+        <a class="bay free" href="{% url 'book' spot.pk %}?start={{ start|date:'Y-m-d\TH:i' }}&amp;end={{ end|date:'Y-m-d\TH:i' }}"><strong>{{ spot.number }}</strong>Выбрать</a>
+      {% elif spot.status == 'busy' %}
+        <div class="bay busy"><strong>{{ spot.number }}</strong>Занято</div>
+      {% else %}
+        <div class="bay reserved"><strong>{{ spot.number }}</strong>Бронь</div>
+      {% endif %}
+    {% empty %}<p>Парковочные места ещё не добавлены.</p>{% endfor %}
+    </div>
+    <div class="road">Въезд <i></i> → <i></i> Выезд</div>
+  </section>
+  {% if not counts.free %}<p>Свободных мест нет. Попробуйте выбрать другое время.</p>{% endif %}
+  {% if not user.is_authenticated %}<p>Для бронирования потребуется вход в аккаунт.</p>{% endif %}
+{% endif %}
+{% endblock %}

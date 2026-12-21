@@ -1,0 +1,14 @@
+{% extends 'parking/base.html' %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<section class="panel small">
+  <h1>Вход в TapPark</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button>Войти</button>
+  </form>
+  <a href="{% url 'register' %}?next={{ next|urlencode }}">Создать аккаунт</a>
+</section>
+{% endblock %}

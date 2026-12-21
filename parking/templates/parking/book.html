@@ -1,0 +1,15 @@
+{% extends 'parking/base.html' %}
+{% block title %}Бронь {{ spot.number }}{% endblock %}
+{% block content %}
+<section class="panel small">
+  <a href="{% url 'plan' %}">← К схеме</a>
+  <h1>Место {{ spot.number }}</h1>
+  <p>Проверьте время приезда и выезда по Бишкеку.</p>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% include 'parking/period.html' %}
+    <button>Подтвердить бронь</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,83 @@
+/* Общие цвета и навигация */
+:root {--navy:#163A5F; --mint:#55E0C1; --muted:#48637b; --line:#d8e5ef}
+* {box-sizing:border-box}
+body {margin:0; background:#F3F7FA; color:var(--navy); font:16px/1.5 "Segoe UI",Arial,sans-serif; min-height:100vh; display:flex; flex-direction:column}
+.wrap {width:min(1120px,92%); margin:auto}
+main.wrap {flex:1; padding:40px 0}
+header {background:white; border-bottom:1px solid var(--line)}
+nav,footer,.legend,.row,.brand,.period,.road {display:flex; align-items:center; gap:20px; flex-wrap:wrap}
+nav {padding:18px 0}
+a {color:var(--navy); text-decoration:none; font-weight:650}
+a:hover {text-decoration:underline}
+.brand {font-size:27px; letter-spacing:-1px; margin-right:auto; gap:9px; font-weight:750}
+button,.btn,.navbtn {display:inline-flex; align-items:center; justify-content:center; gap:25px; padding:13px 22px; border:0; border-radius:12px; background:var(--navy); color:white; font:inherit; font-weight:650; cursor:pointer}
+.btn span {font-size:22px; line-height:1}
+.navbtn {padding:9px 16px}
+button:hover,.btn:hover,.navbtn:hover {background:#26567f; text-decoration:none}
+:focus-visible {outline:3px solid #3261d4; outline-offset:3px}
+footer {border-top:1px solid var(--line); justify-content:space-between; color:var(--muted); font-size:14px; padding:25px 0}
+/* Главная */
+h1,h2,h3,p {margin:0 0 16px}
+h1,h2 {line-height:1.12; letter-spacing:-.04em}
+h1 {font-size:clamp(32px,4vw,48px)}
+h2 {font-size:32px; margin:36px 0 21px}
+p {color:var(--muted)}
+.hero {display:grid; grid-template-columns:1fr 1fr; align-items:center; background:linear-gradient(115deg,#e3f0fb,#dcf7f2); padding:4% 4% 4% 6%; border-radius:32px}
+.hero img {width:100%; filter:drop-shadow(0 18px 13px #163a5f20)}
+.hero h1 {font-size:clamp(44px,5.5vw,76px); line-height:1.01; margin:23px 0}
+.hero p {font-size:19px; max-width:380px; margin-bottom:28px}
+.pill,.notice,.steps b {display:inline-block; background:var(--mint); color:#113250; padding:7px 14px; border-radius:30px; font-weight:700; font-size:14px}
+.steps {display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+.steps article,.panel {background:white; border-radius:21px; padding:25px; border:1px solid var(--line)}
+.steps b {background:#dbf8f0}
+.steps h3 {margin:14px 0 5px; font-size:21px}
+.steps p,.row p {margin:0}
+/* Формы */
+.small {max-width:510px; margin:10px auto}
+.small h1 {font-size:32px; margin:14px 0 25px}
+.small button {width:100%; margin:15px 0}
+label {font-weight:650; display:block; color:var(--navy)}
+input {background:white; width:100%; min-width:0; font:inherit; color:var(--navy); border:1px solid #9eb4c9; padding:11px; border-radius:10px; margin-top:6px}
+.helptext,form ul {font-size:14px; color:var(--muted)}
+.errorlist {color:#ae2234; padding-left:20px}
+.period {align-items:end}
+.field {flex:1; min-width:0}
+.small .field {margin:12px 0}
+.row {margin:18px 0}
+.row strong {font-size:24px}
+.row form {margin-left:auto}
+.danger {color:#a42332; background:#fff0ef}
+.danger:hover {background:#ffdcdd}
+/* Схема */
+.free {--status:#1FA463}
+.busy {--status:#C8363D}
+.reserved {--status:#2F64E0}
+.interval {font-size:25px}
+.legend span:before {content:""; display:inline-block; width:12px; height:12px; margin-right:7px; background:var(--status); border-radius:50%}
+.lot {background:var(--navy); color:white; padding:28px; border-radius:22px; margin:24px 0}
+.bays {display:grid; grid-template-columns:repeat(5,1fr); gap:18px}
+.bays p {color:white; grid-column:1/-1}
+.bay {display:grid; text-align:center; align-content:center; gap:8px; min-height:150px; border-radius:13px; font-weight:600; background:var(--status); overflow-wrap:anywhere}
+.bay strong {font-size:27px}
+.bay.free {color:#062c26; background:#bbf6dc; border:4px solid var(--status)}
+.bay.free:hover {background:var(--mint)}
+.road {margin-top:25px; font-weight:650; gap:12px}
+.road i {flex:1; border-top:2px dashed #9eb4c9}
+@media(max-width:760px){
+  nav {gap:12px; font-size:14px}
+  .brand {width:100%; font-size:24px}
+  .brand img {width:32px; height:32px}
+  .navbtn {padding:7px 10px}
+  main.wrap {padding:22px 0}
+  .hero,.steps {grid-template-columns:1fr}
+  .hero {padding:28px 20px 12px}
+  .hero img {max-width:350px; margin:auto}
+  .hero p {font-size:17px}
+  .period,.row {align-items:stretch; flex-direction:column; gap:12px}
+  .panel,.lot {padding:17px}
+  .row form {margin:0}
+  .legend {gap:8px 14px; font-size:14px}
+  .interval {font-size:21px}
+  .bays {grid-template-columns:repeat(2,1fr); gap:12px}
+  .bay {min-height:115px}
+}
