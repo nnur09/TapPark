@@ -7,17 +7,24 @@
   <title>{% block title %}Парковка{% endblock %} · TapPark</title>
   <link rel="icon" href="{% static 'parking/icon.svg' %}">
   <link rel="stylesheet" href="{% static 'parking/style.css' %}">
+  {% block extra_css %}{% endblock %}
 </head>
 <body>
 <header><nav class="wrap">
   <a class="brand" href="{% url 'home' %}"><img src="{% static 'parking/icon.svg' %}" width="40" height="40" alt="">TapPark</a>
-  <a href="{% url 'plan' %}">Схема</a>
+  <div class="nav-links">
+    <a href="{% url 'plan' %}">Схема</a>
+    <a href="{% url 'about' %}"{% if request.resolver_match.url_name == 'about' %} aria-current="page"{% endif %}>О проекте</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'mine' %}">Мои брони</a>
+      {% if user.is_staff %}<a href="{% url 'admin:parking_parkingspot_changelist' %}">Админка</a>{% endif %}
+    {% else %}
+      <a href="{% url 'login' %}">Войти</a>
+    {% endif %}
+  </div>
   {% if user.is_authenticated %}
-    <a href="{% url 'mine' %}">Мои брони</a>
-    {% if user.is_staff %}<a href="{% url 'admin:parking_parkingspot_changelist' %}">Админка</a>{% endif %}
     <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="navbtn">Выйти</button></form>
   {% else %}
-    <a href="{% url 'login' %}">Войти</a>
     <a class="navbtn" href="{% url 'register' %}">Регистрация</a>
   {% endif %}
 </nav></header>
