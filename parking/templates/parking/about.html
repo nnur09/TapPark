@@ -1,8 +1,10 @@
 {% extends 'parking/base.html' %}
 {% load static %}
 {% block title %}О проекте{% endblock %}
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'parking/about.css' %}">
+{% endblock %}
 {% block content %}
-<link rel="stylesheet" href="{% static 'parking/about.css' %}">
 
 <section class="about-hero">
   <img src="{% static 'parking/icon.svg' %}" width="88" height="88" alt="Логотип TapPark">
@@ -24,7 +26,7 @@
 <h2>Преимущества</h2>
 <section class="about-grid">
   <article class="panel"><h3>Без поисков</h3><p>Не нужно кружить по парковке, место уже ждёт вас.</p></article>
-  <article class="panel"><h3>Схема в реальном времени</h3><p>Видно, какие места свободны, заняты или забронированы.</p></article>
+  <article class="panel"><h3>Удобная схема парковки</h3><p>Выберите время и нажмите «Показать», чтобы увидеть доступные места.</p></article>
   <article class="panel"><h3>Без накладок</h3><p>Одно место нельзя забронировать дважды на одно и то же время.</p></article>
   <article class="panel"><h3>Удобно с телефона</h3><p>Сайт работает на любом устройстве, приложение ставить не нужно.</p></article>
 </section>
@@ -33,13 +35,13 @@
 <section class="about-colors">
   <div class="color-card free"><i></i><div><h3>Зелёный — свободно</h3><p>Место можно забронировать на выбранное время.</p></div></div>
   <div class="color-card busy"><i></i><div><h3>Красный — занято</h3><p>На месте стоит машина, сотрудник отметил въезд.</p></div></div>
-  <div class="color-card reserved"><i></i><div><h3>Синий — забронировано</h3><p>На это время место уже забронировал другой водитель.</p></div></div>
+  <div class="color-card reserved"><i></i><div><h3>Синий — забронировано</h3><p>Место забронировано на выбранное время.</p></div></div>
 </section>
 
 <h2>Команда</h2>
 <section class="about-grid team">
-  <article class="panel"><span class="avatar">N</span><h3>nnur09</h3><p>Основа проекта, бронирование и схема</p></article>
-  <article class="panel"><span class="avatar">M</span><h3>Марсел Абсаламов</h3><p>Страница «О проекте»</p></article>
+  <article class="panel"><span class="avatar">N</span><h3>nnur09</h3><p>Бэкенд на Django, база данных и бронирование</p></article>
+  <article class="panel"><span class="avatar">M</span><h3>AbsalamovMarsel</h3><p>Дизайн, фирменный стиль и страница «О проекте»</p></article>
 </section>
 
 <div class="about-back">

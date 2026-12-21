@@ -13,7 +13,7 @@
 .color-card h3 {font-size:19px; margin-bottom:4px}
 .color-card p {margin:0}
 .team {grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.team article {text-align:center}
+.team article {text-align:center; overflow-wrap:anywhere}
 .avatar {display:inline-grid; place-items:center; width:64px; height:64px; margin-bottom:12px; border-radius:50%; background:var(--navy); color:var(--mint); font-size:26px; font-weight:750}
 .about-back {text-align:center; margin:44px 0 10px}
 @media(max-width:900px){
@@ -24,7 +24,8 @@
   .about-hero img {width:64px; height:64px}
   .about-hero p {font-size:16px}
   .about-steps,.about-grid,.team {grid-template-columns:1fr}
-  .color-card {padding:15px}
+  .color-card {padding:15px; gap:12px}
+  .color-card h3 {overflow-wrap:anywhere}
   .color-card i {width:36px; height:36px}
   .about-back .btn {width:100%}
 }
